@@ -66,6 +66,34 @@ assert_release_gitlab <- function(url) {
   }
 }
 
+assert_release_codeberg <- function(url) {
+  parsed_url <- url_parse(url)
+  url_path <- unlist(strsplit(parsed_url[["path"]], "/"))
+  owner <- url_path[2]
+  repo <- url_path[3]
+  endpoint <- sprintf(
+    "https://codeberg.org/api/v1/repos/%s/%s/releases",
+    owner,
+    repo
+  )
+  releases <- try(
+    suppressWarnings(
+    jsonlite::stream_in(
+        con = gzcon(url(endpoint)),
+        simplifyVector = TRUE,
+        simplifyDataFrame = TRUE
+      )
+    ),
+    silent = TRUE
+  )
+  if (inherits(releases, "try-error")) {
+    return(try_message(releases))
+  }
+  if (!nrow(releases) || !any(!releases$prerelease)) {
+    return(no_release_message(url))
+  }
+}
+
 no_release_message <- function(url) {
   github <- file.path(
     "https://docs.github.com/en/repositories",

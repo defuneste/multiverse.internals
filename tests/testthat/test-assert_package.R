@@ -100,7 +100,7 @@ test_that("https", {
 test_that("GitHub/GitLab URL", {
   expect_true(
     grepl(
-      "is not a GitHub or GitLab URL",
+      "is not a GitHub, GitLab or Codeberg URL.",
       assert_package(
         name = "gh",
         url = "https://github.gov/r-lib/gh"
@@ -219,6 +219,18 @@ test_that("trivially good alignment with CRAN URL", {
     assert_cran_url(
       name = "packageNOTonCRAN",
       url = "https://github.com/jeroen/jsonlite"
+    )
+  )
+})
+
+test_that("Repo in codeberg with no prerelease", {
+  expect_true(
+    grepl(
+      "No full release found at URL",
+       assert_package(
+        name = "test.Rmultiverse",
+        url = "https://codeberg.org/defuneste/test.Rmultiverse"
+      )
     )
   )
 })

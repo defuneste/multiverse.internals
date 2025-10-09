@@ -82,8 +82,8 @@ assert_package_lints <- function(name, url) {
       )
     )
   }
-  if (!(parsed_url[["hostname"]] %in% c("github.com", "gitlab.com"))) {
-    return(paste("URL", shQuote(url), "is not a GitHub or GitLab URL."))
+  if (!(parsed_url[["hostname"]] %in% c("github.com", "gitlab.com", "codeberg.org"))) {
+    return(paste("URL", shQuote(url), "is not a GitHub, GitLab or Codeberg URL."))
   }
   splits <- strsplit(parsed_url[["path"]], split = "/", fixed = TRUE)[[1L]]
   splits <- splits[nzchar(splits)]
